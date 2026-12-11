@@ -162,7 +162,7 @@ func LoadConfig() Config {
 
 		EnableTestMode:     getEnvBool("ENABLE_TEST_MODE", false),
 		TestUserID:         getEnv("TEST_USER_ID", "test-user-123"),
-		TestUserName:       getEnv("TEST_USER_NAME", "测试用户"),
+		TestUserName:       getEnv("TEST_USER_NAME", "Test User"),
 		TestUserEmail:      getEnv("TEST_USER_EMAIL", "test@example.com"),
 		TestUserAvatar:     getEnv("TEST_USER_AVATAR", ""),
 	}
