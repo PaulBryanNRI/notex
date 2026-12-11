@@ -66,6 +66,9 @@ type Config struct {
 	// Demo settings
 	AllowMultipleNotesOfSameType bool
 
+	// Default UI and generated-content language ("zh" or "en")
+	DefaultLanguage string
+
 	// LangSmith tracing (optional)
 	LangChainAPIKey  string
 	LangChainProject string
@@ -142,6 +145,7 @@ func LoadConfig() Config {
 		EnableVoskTranscriber:        getEnvBool("ENABLE_VOSK_TRANSCRIBER", false),
 		VoskModelPath:                getEnv("VOSK_MODEL_PATH", "/usr/local/share/vosk-model-en"),
 		AllowMultipleNotesOfSameType: getEnvBool("ALLOW_MULTIPLE_NOTES_OF_SAME_TYPE", true),
+		DefaultLanguage:              getEnv("DEFAULT_LANGUAGE", LangZH),
 		LangChainAPIKey:              getEnv("LANGCHAIN_API_KEY", ""),
 		LangChainProject:             getEnv("LANGCHAIN_PROJECT", "notex"),
 
@@ -160,6 +164,11 @@ func LoadConfig() Config {
 		TestUserName:       getEnv("TEST_USER_NAME", "测试用户"),
 		TestUserEmail:      getEnv("TEST_USER_EMAIL", "test@example.com"),
 		TestUserAvatar:     getEnv("TEST_USER_AVATAR", ""),
+	}
+
+	cfg.DefaultLanguage = normalizeLang(cfg.DefaultLanguage)
+	if cfg.DefaultLanguage == "" {
+		cfg.DefaultLanguage = LangZH
 	}
 
 	// Auto-detect provider from base URL or model name

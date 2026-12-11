@@ -243,6 +243,9 @@ PODCAST_VOICE=alloy    # Options: alloy, echo, fable, onyx, nova, shimmer
 # Feature Flags
 ALLOW_DELETE=true
 ALLOW_MULTIPLE_NOTES_OF_SAME_TYPE=true
+
+# Language
+DEFAULT_LANGUAGE=zh    # UI and generated-content language: zh or en (users can switch in the UI)
 ```
 
 ## 🔧 Development
