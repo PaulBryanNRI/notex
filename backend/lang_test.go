@@ -113,3 +113,24 @@ func TestServeIndexAndStylesUseLanguage(t *testing.T) {
 		t.Errorf("styles with zh header should be Chinese")
 	}
 }
+
+// With DEFAULT_LANGUAGE unset, the page lets the browser decide and API calls
+// without a language header fall back to Chinese.
+func TestAutoLanguage(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	s := &Server{cfg: Config{}}
+	r := gin.New()
+	r.GET("/", s.serveIndex)
+	r.GET("/styles", s.handleListInfographStyles)
+
+	for path, want := range map[string]string{
+		"/":       `<html lang="zh-CN" data-default-lang="">`,
+		"/styles": `"手绘纸艺风格"`,
+	} {
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, httptest.NewRequest(http.MethodGet, path, nil))
+		if !strings.Contains(w.Body.String(), want) {
+			t.Errorf("GET %s: missing %s", path, want)
+		}
+	}
+}

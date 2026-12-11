@@ -799,7 +799,7 @@ class OpenNotebook {
             if (btnLogin) btnLogin.classList.add('hidden');
             if (userProfile) userProfile.classList.remove('hidden');
             if (userAvatar) {
-                userAvatar.src = this.currentUser.avatar_url;
+                this.setAvatar(userAvatar, this.currentUser);
                 userAvatar.title = tooltipText;
             }
             if (userName) userName.textContent = this.currentUser.name;
@@ -808,7 +808,7 @@ class OpenNotebook {
             if (btnLoginWorkspace) btnLoginWorkspace.classList.add('hidden');
             if (userProfileWorkspace) userProfileWorkspace.classList.remove('hidden');
             if (userAvatarWorkspace) {
-                userAvatarWorkspace.src = this.currentUser.avatar_url;
+                this.setAvatar(userAvatarWorkspace, this.currentUser);
                 userAvatarWorkspace.title = tooltipText;
             }
             if (userNameWorkspace) userNameWorkspace.textContent = this.currentUser.name;
@@ -821,6 +821,21 @@ class OpenNotebook {
             if (btnLoginWorkspace) btnLoginWorkspace.classList.remove('hidden');
             if (userProfileWorkspace) userProfileWorkspace.classList.add('hidden');
         }
+    }
+
+    // Show the user's avatar, or an initials badge when there is no URL
+    // (e.g. the test account) or the image fails to load
+    setAvatar(img, user) {
+        const initial = ((user.name || user.email || '?').trim()[0] || '?').toUpperCase();
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28">` +
+            `<rect width="28" height="28" fill="#07c160"/>` +
+            `<text x="14" y="19" font-family="sans-serif" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">${initial.replace(/[<>&"]/g, '')}</text></svg>`;
+        const fallback = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        img.onerror = () => {
+            img.onerror = null;
+            img.src = fallback;
+        };
+        img.src = user.avatar_url || fallback;
     }
 
     handleLogin() {

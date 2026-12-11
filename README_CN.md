@@ -246,7 +246,7 @@ ALLOW_DELETE=true
 ALLOW_MULTIPLE_NOTES_OF_SAME_TYPE=true
 
 # 语言
-DEFAULT_LANGUAGE=zh    # 界面及生成内容的默认语言：zh 或 en（用户可在界面中切换）
+DEFAULT_LANGUAGE=      # zh 或 en；留空则跟随浏览器语言（用户可在界面中切换）
 ```
 
 ## 🔧 开发

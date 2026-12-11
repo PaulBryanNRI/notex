@@ -607,10 +607,21 @@
         return SUPPORTED.includes(l) ? l : null;
     }
 
+    // First supported language in the browser's preference list, else English.
+    function browserLang() {
+        const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+        for (const p of prefs) {
+            const l = normalize(p);
+            if (l) return l;
+        }
+        return 'en';
+    }
+
+    // User's saved choice -> DEFAULT_LANGUAGE set by the server admin -> browser language.
     function resolveLang() {
         let stored = null;
         try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) { /* storage unavailable */ }
-        return normalize(stored) || normalize(document.documentElement.dataset.defaultLang) || 'zh';
+        return normalize(stored) || normalize(document.documentElement.dataset.defaultLang) || browserLang();
     }
 
     const currentLang = resolveLang();

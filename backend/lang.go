@@ -30,12 +30,15 @@ func normalizeLang(lang string) string {
 }
 
 // requestLang returns the language for a request: the X-Notex-Lang header if
-// it names a supported language, otherwise the configured default.
+// it names a supported language, otherwise the configured default, otherwise Chinese.
 func (s *Server) requestLang(c *gin.Context) string {
 	if lang := normalizeLang(c.GetHeader(LangHeader)); lang != "" {
 		return lang
 	}
-	return s.cfg.DefaultLanguage
+	if s.cfg.DefaultLanguage != "" {
+		return s.cfg.DefaultLanguage
+	}
+	return LangZH
 }
 
 // pick returns en when lang is English, otherwise zh.

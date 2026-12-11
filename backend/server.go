@@ -275,7 +275,7 @@ func (s *Server) setupRoutes() {
 }
 
 // serveIndex serves the SPA's index.html, telling the frontend the configured
-// default language (used until the user picks one in the UI)
+// default language (empty = follow the browser) until the user picks one in the UI
 func (s *Server) serveIndex(c *gin.Context) {
 	c.Header("Cache-Control", "no-cache")
 	content, _ := frontendFS.ReadFile("frontend/index.html")
